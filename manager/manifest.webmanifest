@@ -1,0 +1,10 @@
+{
+  "name": "مدیریار فروشگاه آبی",
+  "short_name": "مدیریار آبی",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#10172d"
+}

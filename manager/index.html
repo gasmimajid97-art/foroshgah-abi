@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10172d">
+<title>مدیریار فروشگاه آبی</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--navy:#10172d;--blue:#1769aa;--gold:#d8b45a;--bg:#f3f6fb;--ink:#172033;--muted:#6d7789;--line:#e4e9f1;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(130deg,#10172d,#173d69);color:#fff;padding:22px 18px 18px;border-radius:0 0 24px 24px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:800;font-size:20px}.sub{color:#d7e4f4;font-size:12px;margin-top:7px}.tag{border:1px solid #ffffff44;border-radius:20px;padding:7px 10px;font-size:11px;color:#ffe4a0}
+main{max-width:760px;margin:auto;padding:14px 14px 90px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:-2px}
+.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 3px 12px #17203308}
+.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:18px;margin-top:8px}.stat em{font-style:normal;color:var(--blue);font-size:11px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:15px 0}
+nav button{border:0;border-radius:12px;background:#e8edf5;color:#46536a;padding:10px 3px;font:12px Tahoma;min-height:48px}
+nav button.active{background:var(--navy);color:#fff}
+h2{font-size:17px;margin:4px 0 13px}.muted{color:var(--muted);font-size:12px;line-height:1.8}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}.btn{border:0;border-radius:11px;background:var(--blue);color:#fff;padding:11px 14px;font:13px Tahoma;cursor:pointer}.btn.dark{background:var(--navy)}.btn.light{background:#edf2f8;color:#26344b}.btn.gold{background:#f8edce;color:#705414}
+input,select,textarea{width:100%;border:1px solid #dce3ed;border-radius:10px;padding:12px;background:#fff;font:14px Tahoma;color:var(--ink);outline:none;margin-top:6px}
+label{font-size:12px;color:#5d687b;display:block;margin:11px 0 3px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wide{grid-column:1/-1}
+.item{border:1px solid var(--line);border-radius:13px;padding:12px;margin-top:9px;background:#fff}
+.item strong{font-size:13px}.item small{display:block;color:var(--muted);font-size:11px;margin-top:6px;line-height:1.8}
+.amount{font-weight:bold;color:#173d69;white-space:nowrap;font-size:13px}
+.pill{display:inline-block;background:#edf4fc;color:#245987;padding:4px 8px;border-radius:20px;font-size:10px}
+.empty{text-align:center;padding:25px 10px;color:var(--muted);font-size:13px}
+.hidden{display:none!important}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+footer{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1px solid var(--line);padding:10px 14px;text-align:center;color:#788397;font-size:10px}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">مدیریار فروشگاه آبی</div><div class="sub">مدیریت فروش حضوری و غرفه باسلام</div></div><div class="tag">نسخه اولیه آفلاین</div></div></header>
+<main>
+<section id="dashboard">
+ <div class="stats">
+  <div class="stat"><small>مجموع فروش ثبت‌شده</small><strong id="sumSales">۰</strong><em>تومان</em></div>
+  <div class="stat"><small>مانده طلب از مشتریان</small><strong id="sumDebt">۰</strong><em>تومان</em></div>
+  <div class="stat"><small>تعداد فاکتورها</small><strong id="countInvoices">۰</strong><em>فاکتور</em></div>
+  <div class="stat"><small>اقساط سررسیدشده</small><strong id="dueCount">۰</strong><em>قسط</em></div>
+ </div>
+ <div class="panel" style="margin-top:12px"><div class="row"><h2>شروع سریع</h2><span class="pill">فروشگاه آبی</span></div>
+ <div class="actions"><button class="btn" onclick="showTab('invoice')">＋ ثبت فاکتور</button><button class="btn dark" onclick="showTab('customer')">＋ مشتری جدید</button></div>
+ <p class="muted">اطلاعات این نسخه روی همین دستگاه ذخیره می‌شود. برای جلوگیری از حذف اطلاعات، از بخش پشتیبان‌گیری خروجی بگیر.</p></div>
+ <div class="panel" style="margin-top:12px"><h2>آخرین فاکتورها</h2><div id="recentInvoices"></div></div>
+</section>
+<nav>
+<button class="active" data-tab="dashboard" onclick="showTab('dashboard')">خانه</button>
+<button data-tab="invoice" onclick="showTab('invoice')">فاکتور</button>
+<button data-tab="customer" onclick="showTab('customer')">مشتریان</button>
+<button data-tab="installment" onclick="showTab('installment')">اقساط</button>
+<button data-tab="backup" onclick="showTab('backup')">گزارش/پشتیبان</button>
+</nav>
+<section id="invoice" class="hidden">
+ <div class="panel"><h2>ثبت فاکتور جدید</h2>
+ <form id="invoiceForm">
+  <div class="formgrid">
+   <div><label>نام مشتری</label><input id="invCustomer" list="customerOptions" placeholder="نام مشتری" required><datalist id="customerOptions"></datalist></div>
+   <div><label>روش فروش</label><select id="invChannel"><option>حضوری</option><option>باسلام</option></select></div>
+   <div><label>شرح کالا / قطعه</label><input id="invProduct" placeholder="مثلاً سیبک بغل شاسی نیسان" required></div>
+   <div><label>تعداد</label><input id="invQty" type="number" min="1" value="1" required></div>
+   <div><label>مبلغ کل (تومان)</label><input id="invTotal" type="number" min="0" placeholder="مثلاً 2500000" required></div>
+   <div><label>مبلغ دریافتی</label><input id="invPaid" type="number" min="0" value="0"></div>
+   <div><label>تاریخ فاکتور</label><input id="invDate" type="text" placeholder="۱۴۰۵/۰۹/۱۶"></div>
+   <div><label>توضیحات</label><input id="invNote" placeholder="اختیاری"></div>
+  </div>
+  <button class="btn" style="width:100%;margin-top:14px">ثبت فاکتور</button>
+ </form></div>
+ <div class="panel" style="margin-top:12px"><h2>فاکتورهای ثبت‌شده</h2><div id="invoiceList"></div></div>
+</section>
+<section id="customer" class="hidden">
+ <div class="panel"><h2>ثبت مشتری</h2><form id="customerForm">
+ <label>نام و نام خانوادگی</label><input id="custName" required placeholder="نام مشتری">
+ <label>شماره تماس</label><input id="custPhone" inputmode="tel" placeholder="09...">
+ <label>توضیحات</label><input id="custNote" placeholder="مثلاً مشتری عمده">
+ <button class="btn" style="width:100%;margin-top:12px">ذخیره مشتری</button></form></div>
+ <div class="panel" style="margin-top:12px"><h2>دفتر حساب مشتریان</h2><div id="customerList"></div></div>
+</section>
+<section id="installment" class="hidden">
+ <div class="panel"><h2>ثبت دریافت قسط</h2><form id="paymentForm">
+ <label>شماره فاکتور</label><select id="payInvoice"></select>
+ <label>مبلغ دریافتی (تومان)</label><input id="payAmount" type="number" min="1" required>
+ <label>تاریخ دریافت</label><input id="payDate" placeholder="۱۴۰۵/۰۹/۱۶">
+ <button class="btn" style="width:100%;margin-top:12px">ثبت دریافت</button></form>
+ <p class="muted">در این نسخه، دریافت قسط به‌صورت پرداخت روی مانده فاکتور ثبت می‌شود. برنامه اقساط زمان‌بندی‌شده در مرحله بعد اضافه می‌شود.</p></div>
+ <div class="panel" style="margin-top:12px"><h2>مانده حساب و اقساط</h2><div id="dueList"></div></div>
+</section>
+<section id="backup" class="hidden">
+ <div class="panel"><h2>گزارش فروش</h2><div id="report"></div><hr>
+ <h2>پشتیبان‌گیری اطلاعات</h2><p class="muted">فایل پشتیبان شامل مشتریان، فاکتورها و پرداخت‌هاست. آن را در جای امن نگه دار.</p>
+ <div class="actions"><button class="btn" onclick="exportData()">دانلود فایل پشتیبان</button><label class="btn light" style="display:inline-block">بازیابی پشتیبان<input type="file" id="importFile" accept="application/json" style="display:none" onchange="importData(event)"></label></div>
+ <hr><button class="btn light" onclick="window.print()">چاپ گزارش</button></div>
+</section>
+</main>
+<footer>مدیریار فروشگاه آبی • نسخه آزمایشی — اتصال باسلام پس از تأیید API</footer>
+<script>
+const KEY='abi_manager_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"customers":[],"invoices":[],"payments":[]}');
+const fa=n=>Number(n||0).toLocaleString('fa-IR');
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(db));render()};
+function showTab(id){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));render()}
+function debt(inv){return Math.max(0,Number(inv.total)-Number(inv.paid||0))}
+function render(){
+ const total=db.invoices.reduce((a,x)=>a+Number(x.total),0), paid=db.invoices.reduce((a,x)=>a+Number(x.paid||0),0);
+ document.getElementById('sumSales').textContent=fa(total);document.getElementById('sumDebt').textContent=fa(total-paid);
+ document.getElementById('countInvoices').textContent=fa(db.invoices.length);document.getElementById('dueCount').textContent=fa(db.invoices.filter(x=>debt(x)>0).length);
+ const item=x=>`<div class="item"><div class="row"><strong>${esc(x.customer)} • ${esc(x.product)}</strong><span class="amount">${fa(x.total)} تومان</span></div><small>${esc(x.channel)} · ${esc(x.date||'بدون تاریخ')} · دریافتی ${fa(x.paid)} · مانده ${fa(debt(x))}</small></div>`;
+ document.getElementById('recentInvoices').innerHTML=db.invoices.length?db.invoices.slice(-4).reverse().map(item).join(''):'<div class="empty">هنوز فاکتوری ثبت نشده است.</div>';
+ document.getElementById('invoiceList').innerHTML=db.invoices.length?db.invoices.slice().reverse().map((x)=>item(x)+`<div class="actions"><button class="btn light" onclick="deleteInvoice('${x.id}')">حذف فاکتور</button></div>`).join(''):'<div class="empty">فاکتوری وجود ندارد.</div>';
+ document.getElementById('customerOptions').innerHTML=db.customers.map(c=>`<option value="${esc(c.name)}">`).join('');
+ document.getElementById('customerList').innerHTML=db.customers.length?db.customers.map(c=>{let inv=db.invoices.filter(i=>i.customer===c.name),d=inv.reduce((a,i)=>a+debt(i),0);return `<div class="item"><strong>${esc(c.name)}</strong><small>${esc(c.phone||'بدون شماره')} · ${inv.length} فاکتور · مانده ${fa(d)} تومان</small>${c.note?`<small>${esc(c.note)}</small>`:''}</div>`}).join(''):'<div class="empty">مشتری ثبت نشده است.</div>';
+ document.getElementById('payInvoice').innerHTML=db.invoices.filter(i=>debt(i)>0).map(i=>`<option value="${i.id}">#${i.id.slice(-5)} - ${esc(i.customer)} - مانده ${fa(debt(i))}</option>`).join('');
+ document.getElementById('dueList').innerHTML=db.invoices.filter(i=>debt(i)>0).map(i=>`<div class="item"><div class="row"><strong>${esc(i.customer)} • ${esc(i.product)}</strong><span class="amount">${fa(debt(i))} تومان</span></div><small>فاکتور #${i.id.slice(-5)} · ${esc(i.channel)} · تاریخ ${esc(i.date||'—')}</small></div>`).join('')||'<div class="empty">همه فاکتورها تسویه شده‌اند.</div>';
+ const byChannel=['حضوری','باسلام'].map(ch=>`<div class="item"><strong>فروش ${ch}</strong><small>${fa(db.invoices.filter(i=>i.channel===ch).reduce((a,i)=>a+Number(i.total),0))} تومان</small></div>`).join('');
+ document.getElementById('report').innerHTML=`<div class="item"><strong>کل فروش</strong><small>${fa(total)} تومان</small></div><div class="item"><strong>کل دریافتی</strong><small>${fa(paid)} تومان</small></div><div class="item"><strong>مانده مطالبات</strong><small>${fa(total-paid)} تومان</small></div>${byChannel}`;
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('customerForm').addEventListener('submit',e=>{e.preventDefault();let name=custName.value.trim();if(db.customers.some(c=>c.name===name)){alert('این مشتری قبلاً ثبت شده است.');return}db.customers.push({name,phone:custPhone.value.trim(),note:custNote.value.trim()});e.target.reset();save();showTab('customer')});
+document.getElementById('invoiceForm').addEventListener('submit',e=>{e.preventDefault();let total=Number(invTotal.value),paid=Number(invPaid.value||0);if(paid>total){alert('مبلغ دریافتی نمی‌تواند بیشتر از مبلغ فاکتور باشد.');return}let customer=invCustomer.value.trim();if(!customer){alert('نام مشتری را وارد کن.');return}if(!db.customers.some(c=>c.name===customer))db.customers.push({name:customer,phone:'',note:''});db.invoices.push({id:Date.now().toString(),customer,channel:invChannel.value,product:invProduct.value.trim(),qty:Number(invQty.value),total,paid,date:invDate.value.trim(),note:invNote.value.trim()});e.target.reset();invQty.value=1;invPaid.value=0;save();showTab('invoice')});
+document.getElementById('paymentForm').addEventListener('submit',e=>{e.preventDefault();let inv=db.invoices.find(x=>x.id===payInvoice.value),amount=Number(payAmount.value);if(!inv){alert('فاکتور دارای مانده انتخاب کن.');return}if(amount<=0||amount>debt(inv)){alert('مبلغ واردشده از مانده فاکتور بیشتر است یا معتبر نیست.');return}inv.paid=Number(inv.paid||0)+amount;db.payments.push({invoiceId:inv.id,amount,date:payDate.value.trim()});e.target.reset();save();showTab('installment')});
+function deleteInvoice(id){if(confirm('این فاکتور حذف شود؟')){db.invoices=db.invoices.filter(x=>x.id!==id);db.payments=db.payments.filter(x=>x.invoiceId!==id);save()}}
+function exportData(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='poshtiban-modiryar-abi.json';a.click();URL.revokeObjectURL(u)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.customers)||!Array.isArray(x.invoices))throw 0;if(confirm('اطلاعات فعلی با پشتیبان جایگزین شود؟')){db={customers:x.customers,invoices:x.invoices,payments:x.payments||[]};save();alert('بازیابی انجام شد.')}}catch(_){alert('فایل پشتیبان معتبر نیست.')}};r.readAsText(f)}
+render();
+</script>
+<script>if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js');</script></body></html>
