@@ -1,12 +1,10 @@
 {
-  "name": "فروشگاه آبی | قطعات یدکی خودرو",
-  "short_name": "فروشگاه آبی",
+  "name": "مدیریار فروشگاه آبی",
+  "short_name": "مدیریار آبی",
   "lang": "fa",
   "dir": "rtl",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f5f8fc",
-  "theme_color": "#0b2440",
-  "description": "فروشگاه قطعات یدکی نیسان، پراید، پژو و مزدا"
+  "background_color": "#f3f6fb",
+  "theme_color": "#10172d"
 }
